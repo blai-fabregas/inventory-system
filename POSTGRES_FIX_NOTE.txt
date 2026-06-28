@@ -1,0 +1,10 @@
+This build has an auto PostgreSQL connector in backend/src/db/pool.js.
+It tries the .env setting first, then these common local settings:
+- postgres / CPELAB on port 5433
+- postgres / 050912 on port 5433
+- postgres / CPELAB on port 5432
+- postgres / 050912 on port 5432
+
+If backend still says password authentication failed, the real password of your PostgreSQL postgres user is neither CPELAB nor 050912. Reset it in pgAdmin or edit backend/.env.
+
+To test manually, run backend/CHECK_POSTGRES_PASSWORDS.bat.

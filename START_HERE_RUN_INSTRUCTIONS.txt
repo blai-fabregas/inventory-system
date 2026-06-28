@@ -1,0 +1,35 @@
+LAB INVENTORY SYSTEM - RUN INSTRUCTIONS
+
+This fixed copy uses PostgreSQL credentials in backend/.env:
+  PGHOST=127.0.0.1
+  PGPORT=5432
+  PGDATABASE=lab_inventory_db
+  PGUSER=postgres
+  PGPASSWORD=CPELAB
+
+If your PostgreSQL is on port 5433 instead, open backend/.env and change both:
+  DATABASE_URL=postgresql://postgres:CPELAB@127.0.0.1:5433/lab_inventory_db
+  PGPORT=5433
+
+1. Backend
+   cd backend
+   npm.cmd install --registry=https://registry.npmjs.org/
+   npm.cmd run dev
+
+2. Frontend, in a new terminal
+   cd frontend
+   npm.cmd install --registry=https://registry.npmjs.org/
+   npm.cmd run dev
+
+3. Open
+   http://localhost:5173/
+
+Default login:
+  admin@lab.local
+  admin123
+
+OTP testing:
+  EMAIL_DEBUG=true means the OTP appears in the backend terminal.
+  EMAIL_DEBUG=false means OTP will be sent through Gmail SMTP.
+
+If npm install fails, run FIX_FRONTEND_INSTALL.bat from the project folder.

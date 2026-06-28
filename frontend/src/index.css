@@ -1,0 +1,972 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-orange-50 text-slate-800 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  ::selection {
+    @apply bg-orange-300 text-slate-950;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-orange-300 dark:bg-slate-700;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-orange-50 dark:bg-slate-950;
+  }
+}
+
+@layer components {
+  .form-input {
+    @apply w-full rounded-2xl border border-orange-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-orange-400 dark:focus:ring-orange-500/20;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-white/80 bg-white/85 shadow-sm shadow-orange-100/80 backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/80 dark:shadow-black/20;
+  }
+
+  .soft-card {
+    @apply rounded-3xl border border-orange-100 bg-white shadow-sm shadow-orange-100/80 transition-colors dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20;
+  }
+
+  .page-shell {
+    @apply p-4 sm:p-6 lg:p-8 space-y-6;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-600 disabled:translate-y-0 disabled:opacity-60 dark:shadow-orange-950/30;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-orange-100 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-orange-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+
+  .muted-text {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+
+  .section-title {
+    @apply text-slate-950 dark:text-white;
+  }
+}
+
+@layer components {
+  .classroom-stage {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+  }
+
+  .classroom-card {
+    @apply relative overflow-hidden rounded-[1.75rem] border p-4 transition duration-300;
+  }
+
+  .room-lit {
+    @apply border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 text-slate-950 shadow-lg shadow-orange-100 dark:border-orange-400/30 dark:from-slate-900 dark:via-slate-900 dark:to-orange-950/40 dark:text-white dark:shadow-black/20;
+  }
+
+  .room-dark {
+    @apply border-slate-200 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 text-slate-500 grayscale dark:border-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-500;
+  }
+
+  .classroom-window {
+    @apply relative mt-4 h-40 overflow-hidden rounded-3xl border border-white/70 bg-sky-100 dark:border-slate-700 dark:bg-slate-950;
+  }
+
+  .room-lit .classroom-window {
+    @apply bg-gradient-to-b from-amber-100 via-orange-50 to-white dark:from-orange-400/20 dark:via-slate-900 dark:to-slate-950;
+    box-shadow: inset 0 0 50px rgba(251, 146, 60, 0.32);
+  }
+
+  .room-dark .classroom-window {
+    @apply bg-gradient-to-b from-slate-900 via-slate-950 to-black;
+    box-shadow: inset 0 0 55px rgba(2, 6, 23, 0.9);
+  }
+
+  .classroom-board {
+    @apply absolute left-5 top-5 h-12 w-24 rounded-xl border border-emerald-800/20 bg-emerald-700/80 dark:bg-emerald-900/70;
+  }
+
+  .room-dark .classroom-board {
+    @apply bg-slate-800/70;
+  }
+
+  .classroom-floor {
+    @apply absolute inset-x-0 bottom-0 h-14 bg-gradient-to-r from-orange-200 via-amber-100 to-orange-200 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900;
+  }
+
+  .student-wrap {
+    @apply absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center;
+    animation: student-bob 2.6s ease-in-out infinite;
+  }
+
+  .speech-bubble {
+    @apply relative mb-3 max-w-40 rounded-2xl bg-white px-3 py-2 text-center text-[11px] leading-tight text-slate-900 shadow-lg shadow-orange-200/50 ring-1 ring-orange-100 dark:bg-slate-100 dark:text-slate-950 dark:ring-white/20;
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%) rotate(45deg);
+    background: inherit;
+  }
+
+  .student-sprite {
+    @apply relative h-16 w-14;
+  }
+
+  .student-head {
+    @apply absolute left-1/2 top-0 h-7 w-7 -translate-x-1/2 rounded-full bg-orange-200 ring-2 ring-orange-300 dark:bg-orange-300;
+  }
+
+  .student-body {
+    @apply absolute bottom-1 left-1/2 h-10 w-9 -translate-x-1/2 rounded-t-2xl rounded-b-lg bg-orange-500 shadow-md shadow-orange-500/20;
+  }
+
+  .student-arm {
+    @apply absolute top-8 h-3 w-8 rounded-full bg-orange-300;
+  }
+
+  .student-arm.left {
+    left: 0;
+    transform: rotate(24deg);
+    animation: wave-left 1.8s ease-in-out infinite;
+  }
+
+  .student-arm.right {
+    right: 0;
+    transform: rotate(-24deg);
+    animation: wave-right 1.8s ease-in-out infinite;
+  }
+
+  .empty-room-label {
+    @apply absolute inset-x-4 bottom-8 rounded-2xl border border-white/5 bg-black/35 px-3 py-2 text-center text-xs font-bold text-slate-400;
+  }
+}
+
+@keyframes student-bob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-7px);
+  }
+}
+
+@keyframes wave-left {
+  0%, 100% {
+    transform: rotate(24deg);
+  }
+
+  50% {
+    transform: rotate(42deg);
+  }
+}
+
+@keyframes wave-right {
+  0%, 100% {
+    transform: rotate(-24deg);
+  }
+
+  50% {
+    transform: rotate(-42deg);
+  }
+}
+
+@layer components {
+  .room-sidebar-card {
+    @apply overflow-hidden rounded-[1.7rem] border p-4 transition duration-300;
+  }
+
+  .room-sidebar-lit {
+    @apply border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 text-slate-950 shadow-sm shadow-orange-100 dark:border-orange-400/30 dark:from-slate-900 dark:via-slate-900 dark:to-orange-950/30 dark:text-white;
+  }
+
+  .room-sidebar-dark {
+    @apply border-slate-200 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 text-slate-500 grayscale dark:border-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-black dark:text-slate-500;
+  }
+
+  .room-time-inline {
+    @apply flex min-w-0 items-center gap-2 rounded-full bg-white/70 px-2 py-1 text-[11px] font-bold text-slate-600 ring-1 ring-orange-100 dark:bg-slate-950/60 dark:text-slate-300 dark:ring-slate-700;
+  }
+
+  .room-add-button {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-orange-500 text-white shadow-md shadow-orange-200 transition hover:scale-105 hover:bg-orange-600 dark:shadow-orange-950/40;
+  }
+
+  .room-mini-scene {
+    @apply relative mt-4 h-40 overflow-hidden rounded-[1.35rem] border border-white/70 bg-gradient-to-b from-amber-100 to-orange-50 dark:border-slate-800;
+  }
+
+  .scene-black {
+    @apply bg-gradient-to-b from-orange-50 via-amber-50 to-orange-100;
+  }
+
+  .scene-white {
+    @apply bg-gradient-to-b from-orange-50 via-white to-orange-100;
+  }
+
+  .room-sidebar-dark .room-mini-scene {
+    @apply bg-gradient-to-b from-slate-900 via-black to-slate-950;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85);
+  }
+
+  .scene-board {
+    @apply absolute left-1/2 top-4 h-10 w-36 -translate-x-1/2 rounded-xl border;
+  }
+
+  .scene-board-black {
+    @apply border-emerald-900/20 bg-emerald-900/85;
+  }
+
+  .scene-board-white {
+    @apply border-slate-300 bg-white shadow-sm;
+  }
+
+  .scene-computer-row {
+    @apply absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-3;
+  }
+
+  .scene-computer {
+    @apply relative flex flex-col items-center;
+  }
+
+  .scene-screen {
+    @apply block h-7 w-9 rounded-md bg-slate-900 ring-2 ring-slate-700;
+  }
+
+  .scene-desk {
+    @apply mt-1 block h-2 w-10 rounded-full bg-orange-200;
+  }
+
+  .mini-student-wrap {
+    @apply absolute bottom-4 left-1/2 flex -translate-x-1/2 flex-col items-center;
+    animation: mini-student-bob 2.4s ease-in-out infinite;
+  }
+
+  .mini-bubble {
+    @apply relative mb-2 max-w-32 rounded-2xl bg-white px-3 py-2 text-center text-[11px] leading-tight text-slate-950 shadow-lg ring-1 ring-orange-100 dark:bg-slate-100;
+  }
+
+  .mini-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    height: 12px;
+    width: 12px;
+    transform: translateX(-50%) rotate(45deg);
+    background: inherit;
+  }
+
+  .mini-student {
+    @apply relative h-14 w-14;
+  }
+
+  .mini-head {
+    @apply absolute left-1/2 top-0 h-7 w-7 -translate-x-1/2 rounded-full bg-orange-200 ring-2 ring-orange-300;
+  }
+
+  .mini-body {
+    @apply absolute bottom-0 left-1/2 h-9 w-9 -translate-x-1/2 rounded-t-2xl rounded-b-lg bg-orange-500 shadow-md shadow-orange-500/30;
+  }
+
+  .room-off-label {
+    @apply absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/35 px-3 py-1 text-[11px] font-black text-slate-300;
+  }
+
+  .mini-action-button {
+    @apply inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-white px-3 py-2 text-xs font-black text-orange-700 ring-1 ring-orange-100 transition hover:bg-orange-50 dark:bg-slate-950 dark:text-orange-300 dark:ring-slate-700 dark:hover:bg-slate-900;
+  }
+}
+
+@keyframes mini-student-bob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes mini-student-bob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@layer components {
+  .room-sidebar-grid {
+    @apply grid flex-1 grid-cols-2 gap-3 overflow-y-auto px-3 py-4;
+  }
+
+  .room-outside-card {
+    @apply col-span-2;
+  }
+
+  .room-outside-card .room-mini-scene {
+    @apply h-32;
+  }
+
+  .room-outside-card .mini-action-button {
+    @apply py-2;
+  }
+}
+
+@layer components {
+  .room-pets-panel {
+    @apply flex-1 overflow-y-auto px-4 py-4;
+  }
+
+  .room-pet-item {
+    @apply relative mb-5 border-b border-orange-100 pb-5 dark:border-slate-800;
+  }
+
+  .room-pet-topline {
+    @apply mb-2 grid grid-cols-[auto_1fr_auto] items-center gap-2;
+  }
+
+  .room-board-label {
+    @apply grid h-10 min-w-14 place-items-center rounded-xl px-3 text-xl font-black shadow-sm;
+  }
+
+  .board-black {
+    @apply bg-slate-950 text-white dark:bg-black;
+  }
+
+  .board-white {
+    @apply border border-orange-100 bg-white text-slate-950;
+  }
+
+  .room-pet-time {
+    @apply flex min-w-0 items-center gap-1 rounded-full bg-white/70 px-2 py-1 text-[10px] font-bold text-slate-600 ring-1 ring-orange-100 dark:bg-slate-950/70 dark:text-slate-300 dark:ring-slate-700;
+  }
+
+  .room-plus-button {
+    @apply grid h-9 w-9 place-items-center rounded-full bg-orange-500 text-white shadow-lg shadow-orange-200 transition hover:scale-105 hover:bg-orange-600 dark:shadow-orange-950/40;
+  }
+
+  .room-pet-scene {
+    @apply relative h-40 overflow-hidden rounded-3xl bg-orange-50 transition;
+  }
+
+  .scene-lit {
+    @apply bg-gradient-to-b from-orange-50 via-amber-50 to-white;
+    box-shadow: inset 0 0 45px rgba(251, 146, 60, 0.22);
+  }
+
+  .scene-dark {
+    @apply bg-gradient-to-b from-slate-900 via-black to-slate-950 grayscale;
+    box-shadow: inset 0 0 55px rgba(0, 0, 0, 0.95);
+  }
+
+  .scene-main-board {
+    @apply absolute left-1/2 top-4 z-10 grid h-11 w-36 -translate-x-1/2 place-items-center rounded-xl text-lg font-black shadow-md;
+  }
+
+  .main-board-black {
+    @apply bg-emerald-900 text-white;
+  }
+
+  .main-board-white {
+    @apply border border-slate-200 bg-white text-slate-900;
+  }
+
+  .scene-computer-row {
+    @apply absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-5;
+  }
+
+  .scene-computer {
+    @apply flex flex-col items-center;
+  }
+
+  .scene-screen {
+    @apply block h-7 w-10 rounded-md bg-slate-950 ring-2 ring-slate-700;
+  }
+
+  .scene-desk {
+    @apply mt-1 block h-2 w-12 rounded-full bg-orange-200;
+  }
+
+  .pet-student-wrap {
+    @apply absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center;
+    animation: pet-student-bob 2.4s ease-in-out infinite;
+  }
+
+  .pet-bubble {
+    @apply relative mb-2 max-w-32 rounded-2xl bg-white px-3 py-2 text-center text-[11px] leading-tight text-slate-950 shadow-lg ring-1 ring-orange-100;
+  }
+
+  .pet-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    height: 12px;
+    width: 12px;
+    transform: translateX(-50%) rotate(45deg);
+    background: inherit;
+  }
+
+  .pet-student {
+    @apply relative h-14 w-14;
+  }
+
+  .pet-head {
+    @apply absolute left-1/2 top-0 h-7 w-7 -translate-x-1/2 rounded-full bg-orange-200 ring-2 ring-orange-300;
+  }
+
+  .pet-body {
+    @apply absolute bottom-0 left-1/2 h-9 w-9 -translate-x-1/2 rounded-t-2xl rounded-b-lg bg-orange-500 shadow-md shadow-orange-500/30;
+  }
+
+  .room-off-label {
+    @apply absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full bg-black/45 px-3 py-1 text-[11px] font-black text-slate-300;
+  }
+
+  .room-pet-actions {
+    @apply mt-3 flex gap-2;
+  }
+
+  .mini-action-button {
+    @apply inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-white px-3 py-2 text-xs font-black text-orange-700 ring-1 ring-orange-100 transition hover:bg-orange-50 dark:bg-slate-950 dark:text-orange-300 dark:ring-slate-700 dark:hover:bg-slate-900;
+  }
+}
+
+@keyframes pet-student-bob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@layer components {
+  .room-pets-panel {
+    @apply flex-1 overflow-y-auto px-3 py-2;
+  }
+
+  .room-pet-item {
+    @apply mb-0 border-b border-slate-900/30 py-2 dark:border-white/20;
+  }
+
+  .room-pet-scene {
+    @apply relative h-40 overflow-hidden rounded-2xl transition;
+  }
+
+  .scene-lit {
+    @apply bg-gradient-to-b from-orange-50 via-amber-50 to-white;
+    box-shadow: inset 0 0 35px rgba(251, 146, 60, 0.18);
+  }
+
+  .scene-dark {
+    @apply bg-gradient-to-b from-slate-900 via-black to-slate-950 grayscale;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.95);
+  }
+
+  .room-inside-header {
+    @apply absolute left-2 right-2 top-2 z-30 grid grid-cols-[auto_1fr_auto] items-center gap-1;
+  }
+
+  .room-number-board {
+    @apply grid h-8 min-w-11 place-items-center rounded-lg px-2 text-base font-black shadow-sm;
+  }
+
+  .main-board-black {
+    @apply bg-emerald-900 text-white;
+  }
+
+  .main-board-white {
+    @apply border border-slate-200 bg-white text-slate-900;
+  }
+
+  .room-inside-time {
+    @apply flex min-w-0 items-center justify-center gap-1 rounded-full bg-white/80 px-2 py-1 text-[9px] font-black text-slate-700 ring-1 ring-orange-100 dark:bg-slate-950/75 dark:text-slate-200 dark:ring-slate-700;
+  }
+
+  .room-plus-button {
+    @apply grid h-8 w-8 place-items-center rounded-full bg-orange-500 text-white shadow-md shadow-orange-200 transition hover:scale-105 hover:bg-orange-600 dark:shadow-orange-950/40;
+  }
+
+  .scene-main-board {
+    @apply absolute left-1/2 top-12 z-10 h-9 w-32 -translate-x-1/2 rounded-xl shadow-md;
+  }
+
+  .scene-computer-row {
+    @apply absolute bottom-12 left-1/2 z-10 flex -translate-x-1/2 gap-4;
+  }
+
+  .scene-computer {
+    @apply flex flex-col items-center;
+  }
+
+  .scene-screen {
+    @apply block h-6 w-9 rounded-md bg-slate-950 ring-2 ring-slate-700;
+  }
+
+  .scene-desk {
+    @apply mt-1 block h-2 w-10 rounded-full bg-orange-200;
+  }
+
+  .pet-student-wrap {
+    @apply absolute bottom-10 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center;
+    animation: pet-student-bob 2.4s ease-in-out infinite;
+  }
+
+  .pet-bubble {
+    @apply relative mb-1 max-w-32 rounded-2xl bg-white px-3 py-1.5 text-center text-[10px] leading-tight text-slate-950 shadow-lg ring-1 ring-orange-100;
+  }
+
+  .pet-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    height: 10px;
+    width: 10px;
+    transform: translateX(-50%) rotate(45deg);
+    background: inherit;
+  }
+
+  .pet-student {
+    @apply relative h-12 w-12;
+  }
+
+  .pet-head {
+    @apply absolute left-1/2 top-0 h-6 w-6 -translate-x-1/2 rounded-full bg-orange-200 ring-2 ring-orange-300;
+  }
+
+  .pet-body {
+    @apply absolute bottom-0 left-1/2 h-8 w-8 -translate-x-1/2 rounded-t-2xl rounded-b-lg bg-orange-500 shadow-md shadow-orange-500/30;
+  }
+
+  .room-off-label {
+    @apply absolute bottom-14 left-1/2 z-20 -translate-x-1/2 rounded-full bg-black/45 px-3 py-1 text-[10px] font-black text-slate-300;
+  }
+
+  .room-inside-actions {
+    @apply absolute bottom-2 left-2 right-2 z-30 flex gap-2;
+  }
+
+  .mini-action-button {
+    @apply inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-black text-orange-700 ring-1 ring-orange-100 transition hover:bg-orange-50 dark:bg-slate-950/90 dark:text-orange-300 dark:ring-slate-700 dark:hover:bg-slate-900;
+  }
+}
+
+@keyframes pet-student-bob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-4px);
+  }
+}
+
+@layer components {
+  .room-inside-header {
+    @apply absolute left-2 right-2 top-2 z-30 grid grid-cols-[1fr_auto_auto] items-center gap-1;
+  }
+
+  .clean-room-time {
+    @apply bg-transparent px-0 py-0 text-[9px] ring-0 shadow-none;
+  }
+
+  .clean-room-number {
+    @apply h-auto min-w-0 rounded-none border-0 bg-transparent px-1 text-sm font-black shadow-none;
+  }
+
+  .room-plus-disabled {
+    @apply cursor-not-allowed bg-slate-400 shadow-none hover:scale-100 hover:bg-slate-400;
+  }
+
+  .room-pet-item {
+    @apply mb-0 border-b border-slate-900/40 py-1.5 dark:border-white/20;
+  }
+
+  .room-pet-scene {
+    @apply relative h-36 overflow-hidden rounded-2xl transition;
+  }
+
+  .scene-main-board {
+    @apply absolute left-1/2 top-10 z-10 h-8 w-32 -translate-x-1/2 rounded-xl shadow-md;
+  }
+
+  .pet-student-wrap {
+    @apply absolute bottom-9 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center;
+    animation: pet-student-bob 2.4s ease-in-out infinite;
+  }
+
+  .pet-bubble {
+    @apply relative mb-1 max-w-32 rounded-2xl bg-white px-3 py-1 text-center text-[10px] leading-tight text-slate-950 shadow-lg ring-1 ring-orange-100;
+  }
+
+  .pet-student {
+    @apply relative h-11 w-11;
+  }
+
+  .pet-head {
+    @apply absolute left-1/2 top-0 h-5 w-5 -translate-x-1/2 rounded-full bg-orange-200 ring-2 ring-orange-300;
+  }
+
+  .pet-body {
+    @apply absolute bottom-0 left-1/2 h-8 w-8 -translate-x-1/2 rounded-t-2xl rounded-b-lg bg-orange-500 shadow-md shadow-orange-500/30;
+  }
+
+  .room-inside-actions {
+    @apply absolute bottom-2 left-2 right-2 z-30 flex gap-2;
+  }
+
+  .mini-action-button {
+    @apply inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-black text-orange-700 ring-1 ring-orange-100 transition hover:bg-orange-50 dark:bg-slate-950/90 dark:text-orange-300 dark:ring-slate-700 dark:hover:bg-slate-900;
+  }
+
+  .room-off-label {
+    @apply hidden;
+  }
+}
+
+@layer components {
+  .room-pet-item {
+    @apply mb-0 border-b border-slate-900/45 py-1.5 dark:border-white/20;
+  }
+
+  .room-pet-scene {
+    @apply relative h-36 overflow-hidden rounded-2xl transition;
+  }
+
+  .scene-lit {
+    @apply bg-gradient-to-b from-orange-50 via-amber-50 to-white;
+    box-shadow: inset 0 0 35px rgba(251, 146, 60, 0.16);
+  }
+
+  .scene-dark {
+    @apply bg-gradient-to-b from-slate-900 via-black to-slate-950 grayscale;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.95);
+  }
+
+  .room-inside-header.no-plus-layout {
+    @apply absolute left-3 right-3 top-2 z-30 grid grid-cols-[auto_1fr] items-center gap-2;
+  }
+
+  .clean-room-number {
+    @apply h-auto min-w-0 rounded-none border-0 bg-transparent px-0 text-sm font-black shadow-none;
+  }
+
+  .clean-room-time {
+    @apply flex items-center justify-end gap-1 bg-transparent px-0 py-0 text-[9px] font-black text-slate-700 ring-0 shadow-none dark:text-slate-200;
+  }
+
+  .scene-main-board {
+    @apply absolute left-1/2 top-9 z-10 h-8 w-32 -translate-x-1/2 rounded-xl shadow-md;
+  }
+
+  .main-board-black {
+    @apply bg-emerald-900 text-white;
+  }
+
+  .main-board-white {
+    @apply border border-slate-200 bg-white text-slate-900;
+  }
+
+  .scene-computer-row {
+    @apply absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 items-end gap-2;
+  }
+
+  .scene-computer-row-five {
+    @apply gap-1.5;
+  }
+
+  .scene-computer {
+    @apply flex flex-col items-center;
+  }
+
+  .scene-screen {
+    @apply block h-5 w-7 rounded-md bg-slate-950 ring-2 ring-slate-700;
+  }
+
+  .scene-desk {
+    @apply mt-1 block h-1.5 w-8 rounded-full bg-orange-200;
+  }
+
+  .scene-chair-row {
+    @apply absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 gap-2;
+  }
+
+  .scene-chair {
+    @apply relative h-8 w-6;
+  }
+
+  .scene-chair-back {
+    @apply absolute left-1/2 top-0 block h-4 w-5 -translate-x-1/2 rounded-t-md bg-amber-700;
+  }
+
+  .scene-chair-seat {
+    @apply absolute bottom-1 left-1/2 block h-2.5 w-6 -translate-x-1/2 rounded-md bg-amber-800;
+  }
+
+  .pet-student-wrap {
+    @apply absolute bottom-9 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center;
+    animation: pet-student-bob 2.4s ease-in-out infinite;
+  }
+
+  .pet-bubble {
+    @apply relative mb-1 max-w-32 rounded-2xl bg-white px-3 py-1 text-center text-[10px] leading-tight text-slate-950 shadow-lg ring-1 ring-orange-100;
+  }
+
+  .pet-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    height: 10px;
+    width: 10px;
+    transform: translateX(-50%) rotate(45deg);
+    background: inherit;
+  }
+
+  .pet-student {
+    @apply relative h-11 w-11;
+  }
+
+  .pet-head {
+    @apply absolute left-1/2 top-0 h-5 w-5 -translate-x-1/2 rounded-full bg-orange-200 ring-2 ring-orange-300;
+  }
+
+  .pet-body {
+    @apply absolute bottom-0 left-1/2 h-8 w-8 -translate-x-1/2 rounded-t-2xl rounded-b-lg bg-orange-500 shadow-md shadow-orange-500/30;
+  }
+
+  .room-inside-actions {
+    @apply absolute bottom-2 left-2 right-2 z-30 flex gap-2;
+  }
+
+  .mini-action-button {
+    @apply inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-black text-orange-700 ring-1 ring-orange-100 transition hover:bg-orange-50 dark:bg-slate-950/90 dark:text-orange-300 dark:ring-slate-700 dark:hover:bg-slate-900;
+  }
+}
+
+@keyframes pet-student-bob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-4px);
+  }
+}
+
+@layer components {
+  .room-inside-header.compact-time-layout {
+    @apply absolute left-3 right-3 top-2 z-30 grid grid-cols-[auto_1fr_auto] items-start gap-2;
+  }
+
+  .room-number-plain {
+    @apply pt-1 text-sm font-black leading-none text-slate-950 dark:text-white;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .room-time-stack {
+    @apply flex min-w-0 flex-col items-start justify-start gap-0.5 text-[9px] font-black leading-tight text-slate-700 dark:text-slate-200;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .room-time-stack b {
+    @apply text-orange-600 dark:text-orange-300;
+  }
+
+  .clean-room-number,
+  .room-number-board {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .clean-room-time,
+  .room-inside-time {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    ring: 0 !important;
+  }
+
+  .room-pet-scene {
+    @apply relative h-36 overflow-hidden rounded-2xl transition;
+  }
+
+  .scene-main-board {
+    @apply absolute left-1/2 top-10 z-10 h-8 w-32 -translate-x-1/2 rounded-xl shadow-md;
+  }
+}
+
+@layer components {
+  .room-inside-header.compact-time-layout {
+    @apply absolute left-3 right-3 top-2 z-30 grid grid-cols-[auto_1fr_auto] items-start gap-2;
+  }
+
+  .room-number-plain {
+    @apply pt-1 text-sm font-black leading-none;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .room-number-lit {
+    @apply text-slate-950;
+  }
+
+  .room-number-dark {
+    @apply text-white;
+  }
+
+  .room-time-stack {
+    @apply flex min-w-0 flex-col items-start justify-start gap-0 text-[9px] font-black leading-tight text-slate-700;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .time-line {
+    @apply block leading-tight;
+  }
+
+  .room-time-stack b {
+    @apply text-orange-600;
+  }
+
+  .room-timer-right {
+    @apply flex items-start justify-end;
+  }
+}
+
+@layer components {
+  .room-inside-header.compact-time-layout {
+    @apply absolute left-3 right-3 top-2 z-30 grid grid-cols-[auto_1fr] items-start gap-2;
+  }
+
+  .room-number-plain {
+    @apply pt-1 text-sm font-black leading-none;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .room-number-lit {
+    @apply text-slate-950;
+  }
+
+  .room-number-dark {
+    @apply text-white;
+  }
+
+  .room-time-clock-group {
+    @apply flex items-start justify-end gap-2;
+  }
+
+  .room-time-stack {
+    @apply flex min-w-0 flex-col items-end justify-start gap-0 text-[9px] font-black leading-tight text-slate-700 dark:text-slate-200;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .time-line {
+    @apply block leading-tight;
+  }
+
+  .room-timer-right {
+    @apply flex items-start justify-end;
+  }
+
+  .pet-student-wrap {
+    @apply absolute bottom-9 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center;
+    animation: pet-student-bob 2.4s ease-in-out infinite;
+  }
+
+  .pet-bubble {
+    @apply relative mb-0.5 max-w-28 rounded-xl bg-white px-2.5 py-1 text-center text-[9px] leading-tight text-slate-950 shadow-md ring-1 ring-orange-100;
+  }
+
+  .pet-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    height: 8px;
+    width: 8px;
+    transform: translateX(-50%) rotate(45deg);
+    background: inherit;
+  }
+
+  .pet-student {
+    @apply relative h-10 w-10;
+  }
+
+  .pet-head {
+    @apply absolute left-1/2 top-0 h-5 w-5 -translate-x-1/2 rounded-full bg-orange-200 ring-2 ring-orange-300;
+  }
+
+  .pet-body {
+    @apply absolute bottom-0 left-1/2 h-7 w-7 -translate-x-1/2 rounded-t-2xl rounded-b-lg bg-orange-500 shadow-md shadow-orange-500/30;
+  }
+
+  .scene-main-board {
+    @apply absolute left-1/2 top-10 z-10 h-8 w-32 -translate-x-1/2 rounded-xl shadow-md;
+  }
+
+  .scene-computer-row {
+    @apply absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 items-end gap-2;
+  }
+
+  .scene-chair-row {
+    @apply absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 gap-2;
+  }
+}
+
+/* Hide scrollbar but keep scrolling working */
+.room-pets-panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.room-pets-panel::-webkit-scrollbar {
+  display: none;
+}
+@layer components {
+  .mini-penalty-button {
+    @apply inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-black ring-1 transition;
+  }
+}

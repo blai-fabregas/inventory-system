@@ -1,0 +1,24 @@
+FRONTEND INSTALL FIX
+
+The previous frontend/package-lock.json pointed to a private internal registry:
+packages.applied-caas-gateway1.internal.api.openai.org
+
+This fixed project removed that lock file and added .npmrc files that force:
+https://registry.npmjs.org/
+
+To fix install on Windows CMD:
+1. Open CMD in the project folder.
+2. Run:
+   FIX_FRONTEND_INSTALL.bat
+
+Or manually:
+   cd frontend
+   taskkill /F /IM node.exe
+   npm.cmd config set registry https://registry.npmjs.org/
+   npm.cmd config delete proxy
+   npm.cmd config delete https-proxy
+   npm.cmd cache clean --force
+   rmdir /s /q node_modules
+   del /f /q package-lock.json
+   npm.cmd install --registry=https://registry.npmjs.org/
+   npm.cmd run dev
