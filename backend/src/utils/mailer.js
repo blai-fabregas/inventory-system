@@ -12,14 +12,16 @@ function getMailConfig() {
     secure: boolFromEnv(process.env.SMTP_SECURE, true),
     user: process.env.SMTP_USER || '',
     pass: process.env.SMTP_PASS || '',
-    from: process.env.SMTP_FROM || process.env.SMTP_USER || 'Lab Inventory System <no-reply@lab.local>',
+    from:
+      process.env.SMTP_FROM ||
+      (process.env.SMTP_USER
+        ? `"Lab Inventory System" <${process.env.SMTP_USER}>`
+        : 'Lab Inventory System <no-reply@lab.local>'),
     debug: boolFromEnv(process.env.EMAIL_DEBUG, process.env.NODE_ENV !== 'production'),
   };
 }
 
-function createTransporter() {
-  const config = getMailConfig();
-
+function createTransporter(config) {
   if (!config.user || !config.pass) {
     return null;
   }
@@ -32,12 +34,16 @@ function createTransporter() {
       user: config.user,
       pass: config.pass,
     },
+
+    // Prevents OTP request from hanging forever
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 10000,
   });
 }
 
 async function sendOtpEmail({ to, subject, title, otp, reason }) {
   const config = getMailConfig();
-  const transporter = createTransporter();
 
   const html = `
     <div style="font-family:Arial,sans-serif;background:#fff7ed;padding:24px;color:#0f172a;">
@@ -59,26 +65,63 @@ async function sendOtpEmail({ to, subject, title, otp, reason }) {
     </div>
   `;
 
-  const text = `${title}\n\n${reason}\n\nYour OTP code is: ${otp}\n\nThis code expires in ${Number(process.env.OTP_EXPIRES_MINUTES || 10)} minutes.`;
+  const text = `${title}
+
+${reason}
+
+Your OTP code is: ${otp}
+
+This code expires in ${Number(process.env.OTP_EXPIRES_MINUTES || 10)} minutes.`;
+
+  // IMPORTANT:
+  // Debug mode must happen BEFORE creating/sending transporter.
+  // This prevents Gmail SMTP from hanging during testing.
+  if (config.debug) {
+    console.log('======================================');
+    console.log('EMAIL DEBUG MODE ENABLED');
+    console.log(`SUBJECT: ${subject}`);
+    console.log(`TO: ${to}`);
+    console.log(`OTP CODE: ${otp}`);
+    console.log('======================================');
+    return {
+      success: true,
+      debug: true,
+      otp,
+    };
+  }
+
+  const transporter = createTransporter(config);
 
   if (!transporter) {
-    if (config.debug) {
-      console.log(`[EMAIL DEBUG] ${subject} for ${to}: ${otp}`);
-      return;
-    }
-
-    const err = new Error('Email service is not configured. Set SMTP_USER and SMTP_PASS in backend .env.');
+    const err = new Error(
+      'Email service is not configured. Set EMAIL_DEBUG=true for testing or configure SMTP_USER and SMTP_PASS.'
+    );
     err.status = 500;
     throw err;
   }
 
-  await transporter.sendMail({
-    from: config.from,
-    to,
-    subject,
-    text,
-    html,
-  });
+  try {
+    await transporter.sendMail({
+      from: config.from,
+      to,
+      subject,
+      text,
+      html,
+    });
+
+    return {
+      success: true,
+      debug: false,
+    };
+  } catch (error) {
+    console.error('Failed to send OTP email:', error);
+
+    const err = new Error(
+      'Failed to send OTP email. Check SMTP_USER, SMTP_PASS, and Gmail App Password.'
+    );
+    err.status = 500;
+    throw err;
+  }
 }
 
 module.exports = {
