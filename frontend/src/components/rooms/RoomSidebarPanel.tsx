@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { Edit3, RefreshCcw, Search, Sparkles, UserPlus } from 'lucide-react';
+import { Edit3, RefreshCcw, Search, Sparkles, UserPlus, X } from 'lucide-react';
 import {
   useBorrowRoom,
   useItems,
@@ -36,7 +36,15 @@ const emptyForm: RoomForm = {
 
 const ROOM_ORDER = ['300', '310', '311', '312', '313', '314', '315', '316'];
 
-export default function RoomSidebarPanel() {
+type RoomSidebarPanelProps = {
+  mobileOpen?: boolean;
+  onMobileClose?: () => void;
+};
+
+export default function RoomSidebarPanel({
+  mobileOpen = false,
+  onMobileClose,
+}: RoomSidebarPanelProps) {
   const { data: rooms = [] } = useRooms();
   const { data: inventoryItems = [] } = useItems({ status: 'active' });
   const borrowRoom = useBorrowRoom();
@@ -229,11 +237,36 @@ export default function RoomSidebarPanel() {
 
   return (
     <>
-      <aside className="hidden h-screen w-[300px] shrink-0 flex-col border-r border-orange-200 bg-gradient-to-b from-orange-100 via-orange-50 to-white text-slate-900 shadow-inner shadow-orange-200/50 dark:border-slate-800 dark:bg-gradient-to-b dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-white xl:flex">
-        <div className="border-b border-orange-100 px-4 py-4 dark:border-slate-800">
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-sm xl:hidden"
+          onClick={onMobileClose}
+        />
+      )}
+
+      <aside
+        className={`
+          fixed inset-y-0 right-0 z-40 flex h-screen w-[min(88vw,320px)] shrink-0 flex-col border-l border-orange-200
+          bg-gradient-to-b from-orange-100 via-orange-50 to-white text-slate-900 shadow-2xl shadow-orange-950/20
+          transition-transform duration-300 dark:border-slate-800 dark:bg-gradient-to-b dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-white
+          xl:static xl:z-auto xl:w-[300px] xl:translate-x-0 xl:border-l-0 xl:border-r xl:shadow-inner xl:shadow-orange-200/50
+          ${mobileOpen ? 'translate-x-0' : 'translate-x-full'}
+        `}
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-orange-100 px-4 py-4 dark:border-slate-800">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-orange-600 dark:text-orange-300">
             Room Monitor · {occupiedCount} occupied · {availableCount} available
           </p>
+          {onMobileClose && (
+            <button
+              type="button"
+              onClick={onMobileClose}
+              title="Close room monitor"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-slate-500 hover:bg-orange-200/60 hover:text-orange-700 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white xl:hidden"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
 
         <div className="room-pets-panel">

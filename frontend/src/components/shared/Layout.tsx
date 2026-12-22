@@ -10,9 +10,10 @@ import {
   Menu,
   X,
   Boxes,
-  LogOut
+  LogOut,
+  Monitor
 } from 'lucide-react';
-import { useLowStockItems } from '../../hooks/useInventory';
+import { useLowStockItems, useRooms } from '../../hooks/useInventory';
 import { useAuth } from '../../context/AuthContext';
 import RoomSidebarPanel from '../rooms/RoomSidebarPanel';
 
@@ -26,8 +27,12 @@ const NAV = [
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const [roomsOpen, setRoomsOpen] = useState(false);
   const { data: alerts = [] } = useLowStockItems();
+  const { data: rooms = [] } = useRooms();
   const { user, logout } = useAuth();
+
+  const occupiedRoomsCount = rooms.filter((room) => room.is_occupied).length;
 
   const initials = user?.fullName
     .split(' ')
@@ -119,7 +124,7 @@ export default function Layout() {
         </div>
       </aside>
 
-      <RoomSidebarPanel />
+      <RoomSidebarPanel mobileOpen={roomsOpen} onMobileClose={() => setRoomsOpen(false)} />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <header className="flex items-center justify-between gap-3 border-b border-orange-100 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85 lg:px-8">
@@ -142,6 +147,17 @@ export default function Layout() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setRoomsOpen(true)}
+              className="inline-flex items-center gap-2 rounded-2xl border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-bold text-orange-700 transition hover:bg-orange-100 dark:border-slate-700 dark:bg-slate-900 dark:text-orange-300 dark:hover:bg-slate-800 xl:hidden"
+            >
+              <Monitor size={16} />
+              <span>Rooms</span>
+              <span className="rounded-full bg-orange-500 px-1.5 py-0.5 text-[10px] font-black text-white">
+                {occupiedRoomsCount}/{rooms.length || 8}
+              </span>
+            </button>
 
             <div className="hidden items-center gap-2 rounded-2xl border border-orange-100 bg-white px-3 py-2 text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 sm:flex">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
